@@ -54,6 +54,9 @@ const RestaurantView = () => {
   useEffect(debouncedEffectHook, [debouncedEffectHook]);
 
   const [filteredDishes, setFilteredDishes] = useState(dishes);
+  useEffect(() => {
+    setFilteredDishes(dishes);
+  }, [dishes]);
   const handleSearch = (filterValue) => {
     const result = filterDishes(dishes, filterValue);
     setFilteredDishes(result);
